@@ -111,8 +111,7 @@ h1,h2,h3{color:var(--heading);margin:0;line-height:1.25}
 .lesson h4{margin:0;background:#f7f7f7;padding:8px 12px;font-size:13px;color:var(--heading);border-bottom:1px solid #e3e3e3}
 .lesson .row{padding:10px 12px;display:flex;justify-content:center}
 .gm{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:346px;border:1px solid var(--gameb);border-radius:4px;text-decoration:none;color:#000;box-shadow:1px 2px 0 var(--gameb)}
-.gm{background:var(--gamebg);padding:5px;text-align:center}
-.gm img{width:58px;height:46px;object-fit:cover;border-radius:2px}
+.gm{background:var(--gamebg);padding:7px 12px;text-align:center;min-height:56px}
 .gm b{display:block;font-size:14px}
 .gm span{font-size:11.5px}
 .lockrow{text-align:center;font-size:12.5px;margin:0 0 14px}
@@ -296,7 +295,6 @@ footer a{margin:0 8px;text-decoration:none}
 <script>
 (function(){
   var IMG='https://trainer.thetamusic.com/ssi/tachikawa/exercise/image/instruments/';
-  var GAME='https://trainer.thetamusic.com/sites/kichijoji.thetamusic.com/themes/mobileresponsive/images/';
   // Band Essentials staging app guest play (band-essentials-staging repo): /theta-staging/try/{unit-lesson}
   // opens that lesson's game with no sign-in, on the chosen instrument. Guest results are not saved.
   var TRY='https://theta.johnshawler.com/theta-staging/try/';
@@ -328,7 +326,7 @@ footer a{margin:0 8px;text-decoration:none}
   var ks=0;
   function lesson(code,title,g,level){
     return '<div class="lesson"><h4>'+code+'.&nbsp; '+title+'</h4>'+
-      '<div class="row"><a class="gm" href="'+lessonUrl(code)+'" data-play="'+code+'" data-lesson="'+code+'"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>'+G[g][0]+'</b><span>'+level+'</span></span></a></div></div>';
+      '<div class="row"><a class="gm" href="'+lessonUrl(code)+'" data-play="'+code+'" data-lesson="'+code+'"><span><b>'+G[g][0]+'</b><span>'+level+'</span></span></a></div></div>';
   }
   function rhythmTitle(r){var m=r.match(/^(\d\/4): (.*)$/);return m?'Read Rhythms in '+m[1]+' ('+m[2]+')':'Read Rhythms in 4/4 ('+r+')';}
   var html='';
@@ -344,7 +342,7 @@ footer a{margin:0 8px;text-decoration:none}
       '<div class="lessons">'+body+'<p class="lockrow">Included in every plan · <a href="#plans" data-plan="school">See plans &uarr;</a></p></div></details>';
   });
   // Challenge levels are not playable in staging; guests get that game's Unit 12 level instead.
-  var ca='';['rn','wn','fi','rr','ts','ks'].forEach(function(g,i){ca+='<div class="lesson"><h4>'+(i+1)+'.&nbsp; '+G[g][0]+'</h4><div class="row"><a class="gm" href="'+lessonUrl('12-'+(i+1))+'" data-play="12-'+(i+1)+'" data-lesson="challenge-'+(i+1)+'"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>'+G[g][0]+'</b><span>Challenge Level</span></span></a></div></div>';});
+  var ca='';['rn','wn','fi','rr','ts','ks'].forEach(function(g,i){ca+='<div class="lesson"><h4>'+(i+1)+'.&nbsp; '+G[g][0]+'</h4><div class="row"><a class="gm" href="'+lessonUrl('12-'+(i+1))+'" data-play="12-'+(i+1)+'" data-lesson="challenge-'+(i+1)+'"><span><b>'+G[g][0]+'</b><span>Challenge Level</span></span></a></div></div>';});
   html+='<details class="unit"><summary>Course Assessment:&nbsp;<span class="n">Challenge Levels</span><span class="chev" aria-hidden="true">&#9656;</span></summary><div class="lessons">'+ca+'<p class="lockrow">Included in every plan · <a href="#plans" data-plan="school">See plans &uarr;</a></p></div></details>';
   document.getElementById('units').innerHTML=html;
 
