@@ -145,7 +145,7 @@ footer a{margin:0 8px;text-decoration:none}
     <span class="sp"></span>
     <a class="hb pricing" href="#plans" aria-current="page">Pricing</a>
     <a class="hb signup" href="https://trainer.thetamusic.com/en/user/register">Sign up</a>
-    <a class="hb login" href="https://trainer.thetamusic.com/en/user/login">Log in</a>
+    <a class="hb login" href="https://theta.johnshawler.com/theta-staging/login">Log in</a>
   </div>
 </header>
 
@@ -260,7 +260,7 @@ footer a{margin:0 8px;text-decoration:none}
       </div>
     </div>
   </div>
-  <p class="note">Already have an account? <a href="https://trainer.thetamusic.com/en/user/login">login here</a>.<br>Want to look around first? <a href="https://trainer.thetamusic.com/en/course/band-essentials-1">try the course free</a>.</p>
+  <p class="note">Already have an account? <a href="https://theta.johnshawler.com/theta-staging/login">login here</a>.<br>Want to look around first? <a href="https://theta.johnshawler.com/en/course/band-essentials-1/lesson/1-1">try the course free</a>.</p>
 
   <div class="instrow">
     <div>
@@ -299,6 +299,10 @@ footer a{margin:0 8px;text-decoration:none}
 (function(){
   var IMG='https://trainer.thetamusic.com/ssi/tachikawa/exercise/image/instruments/';
   var GAME='https://trainer.thetamusic.com/sites/kichijoji.thetamusic.com/themes/mobileresponsive/images/';
+  // Band Essentials staging app (band-essentials-staging repo). /lesson/{unit-lesson} opens that lesson's game;
+  // signed-out visitors are sent to its sign-in page first.
+  var COURSE='https://theta.johnshawler.com/en/course/band-essentials-1';
+  function lessonUrl(code){return COURSE+'/lesson/'+code;}
 
   // Instruments (same list as the course page)
   var inst=[["Alto Saxophone","saxophone"],["Baritone / Euphonium B.C.","baritone"],["Baritone / Euphonium T.C.","euphonium"],["Bassoon","bassoon"],["Bells (xylophone)","bells"],["Clarinet","clarinet"],["Electric Bass","electricbass"],["Flute","flute"],["French Horn (Bb Single)","bbhorn"],["French Horn (Double)","dhorn"],["French Horn (F Single)","fhorn"],["Oboe","oboe"],["Tenor Saxophone","tenorsaxophone"],["Trombone","trombone"],["Trumpet","trumpet"],["Tuba","tuba"]];
@@ -325,8 +329,8 @@ footer a{margin:0 8px;text-decoration:none}
   var ks=0;
   function lesson(code,title,g,level){
     return '<div class="lesson"><h4>'+code+'.&nbsp; '+title+'</h4>'+
-      '<div class="row"><a class="ex" href="#plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Exercise: '+G[g][0]+'</a></div>'+
-      '<div class="row"><a class="gm" href="#plans"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>Game: '+G[g][0]+'</b><span>'+level+'</span></span></a></div></div>';
+      '<div class="row"><a class="ex" href="'+lessonUrl(code)+'" data-lesson="'+code+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Exercise: '+G[g][0]+'</a></div>'+
+      '<div class="row"><a class="gm" href="'+lessonUrl(code)+'" data-lesson="'+code+'"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>Game: '+G[g][0]+'</b><span>'+level+'</span></span></a></div></div>';
   }
   function rhythmTitle(r){var m=r.match(/^(\d\/4): (.*)$/);return m?'Read Rhythms in '+m[1]+' ('+m[2]+')':'Read Rhythms in 4/4 ('+r+')';}
   var html='';
@@ -341,7 +345,7 @@ footer a{margin:0 8px;text-decoration:none}
     html+='<details class="unit"'+(n===1?' open':'')+'><summary>Unit '+n+':&nbsp;<span class="n">'+u[0]+'</span>&nbsp;<small>('+u[1]+')</small><span class="chev" aria-hidden="true">&#9656;</span></summary>'+
       '<div class="lessons">'+body+'<p class="lockrow">Included in every plan · <a href="#plans" data-plan="school">See plans &uarr;</a></p></div></details>';
   });
-  var ca='';['rn','wn','fi','rr','ts','ks'].forEach(function(g,i){ca+='<div class="lesson"><h4>'+(i+1)+'.&nbsp; '+G[g][0]+'</h4><div class="row"><a class="gm" href="#plans"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>Game: '+G[g][0]+'</b><span>Challenge Level</span></span></a></div></div>';});
+  var ca='';['rn','wn','fi','rr','ts','ks'].forEach(function(g,i){ca+='<div class="lesson"><h4>'+(i+1)+'.&nbsp; '+G[g][0]+'</h4><div class="row"><a class="gm" href="'+COURSE+'" data-lesson="challenge-'+(i+1)+'"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>Game: '+G[g][0]+'</b><span>Challenge Level</span></span></a></div></div>';});
   html+='<details class="unit"><summary>Course Assessment:&nbsp;<span class="n">Challenge Levels</span><span class="chev" aria-hidden="true">&#9656;</span></summary><div class="lessons">'+ca+'<p class="lockrow">Included in every plan · <a href="#plans" data-plan="school">See plans &uarr;</a></p></div></details>';
   document.getElementById('units').innerHTML=html;
 
@@ -364,6 +368,8 @@ footer a{margin:0 8px;text-decoration:none}
     var a=e.target.closest('[data-plan]');if(a)pick(a.dataset.plan);
     var f=e.target.closest('.purchase,[data-plan]');
     if(f)(window.dataLayer=window.dataLayer||[]).push({event:'be_pricing_click',plan:(f.closest('.plan')||{}).id||a&&a.dataset.plan||null});
+    var l=e.target.closest('[data-lesson]');
+    if(l)(window.dataLayer=window.dataLayer||[]).push({event:'be_lesson_click',lesson:l.dataset.lesson,instrument:sel.value});
   });
 
   // Sticky bar when plans are off-screen
