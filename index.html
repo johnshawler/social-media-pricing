@@ -260,7 +260,7 @@ footer a{margin:0 8px;text-decoration:none}
       </div>
     </div>
   </div>
-  <p class="note">Already have an account? <a href="https://theta.johnshawler.com/theta-staging/login">login here</a>.<br>Want to look around first? <a href="https://theta.johnshawler.com/en/course/band-essentials-1/lesson/1-1">try the course free</a>.</p>
+  <p class="note">Already have an account? <a href="https://theta.johnshawler.com/theta-staging/login">login here</a>.<br>Want to look around first? <a href="https://theta.johnshawler.com/theta-staging/try/1-1?instrument=saxophone" data-play="1-1">try the course free</a>.</p>
 
   <div class="instrow">
     <div>
@@ -299,16 +299,17 @@ footer a{margin:0 8px;text-decoration:none}
 (function(){
   var IMG='https://trainer.thetamusic.com/ssi/tachikawa/exercise/image/instruments/';
   var GAME='https://trainer.thetamusic.com/sites/kichijoji.thetamusic.com/themes/mobileresponsive/images/';
-  // Band Essentials staging app (band-essentials-staging repo). /lesson/{unit-lesson} opens that lesson's game;
-  // signed-out visitors are sent to its sign-in page first.
-  var COURSE='https://theta.johnshawler.com/en/course/band-essentials-1';
-  function lessonUrl(code){return COURSE+'/lesson/'+code;}
+  // Band Essentials staging app guest play (band-essentials-staging repo): /theta-staging/try/{unit-lesson}
+  // opens that lesson's game with no sign-in, on the chosen instrument. Guest results are not saved.
+  var TRY='https://theta.johnshawler.com/theta-staging/try/';
+  function lessonUrl(code){return TRY+code+'?instrument='+encodeURIComponent(document.getElementById('inst').value||'saxophone');}
+  function relink(){document.querySelectorAll('[data-play]').forEach(function(a){a.href=lessonUrl(a.dataset.play);});}
 
   // Instruments (same list as the course page)
   var inst=[["Alto Saxophone","saxophone"],["Baritone / Euphonium B.C.","baritone"],["Baritone / Euphonium T.C.","euphonium"],["Bassoon","bassoon"],["Bells (xylophone)","bells"],["Clarinet","clarinet"],["Electric Bass","electricbass"],["Flute","flute"],["French Horn (Bb Single)","bbhorn"],["French Horn (Double)","dhorn"],["French Horn (F Single)","fhorn"],["Oboe","oboe"],["Tenor Saxophone","tenorsaxophone"],["Trombone","trombone"],["Trumpet","trumpet"],["Tuba","tuba"]];
   var sel=document.getElementById('inst'),icon=document.getElementById('instIcon');
   inst.forEach(function(i){var o=document.createElement('option');o.value=i[1];o.textContent=i[0];sel.appendChild(o);});
-  sel.addEventListener('change',function(){icon.src=IMG+sel.value+'.png';});
+  sel.addEventListener('change',function(){icon.src=IMG+sel.value+'.png';relink();});
 
   // Units (same content as the course page)
   var G={rn:["Read Notes","game_98.png"],wn:["Write Notes","game_104.png"],fi:["Fingerings","game_105.png"],rr:["Read Rhythms","game_107.png"],ts:["Terms & Symbols","game_112.png"],ks:["Key Signatures","game_108.png"]};
@@ -329,8 +330,8 @@ footer a{margin:0 8px;text-decoration:none}
   var ks=0;
   function lesson(code,title,g,level){
     return '<div class="lesson"><h4>'+code+'.&nbsp; '+title+'</h4>'+
-      '<div class="row"><a class="ex" href="'+lessonUrl(code)+'" data-lesson="'+code+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Exercise: '+G[g][0]+'</a></div>'+
-      '<div class="row"><a class="gm" href="'+lessonUrl(code)+'" data-lesson="'+code+'"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>Game: '+G[g][0]+'</b><span>'+level+'</span></span></a></div></div>';
+      '<div class="row"><a class="ex" href="'+lessonUrl(code)+'" data-play="'+code+'" data-lesson="'+code+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Exercise: '+G[g][0]+'</a></div>'+
+      '<div class="row"><a class="gm" href="'+lessonUrl(code)+'" data-play="'+code+'" data-lesson="'+code+'"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>Game: '+G[g][0]+'</b><span>'+level+'</span></span></a></div></div>';
   }
   function rhythmTitle(r){var m=r.match(/^(\d\/4): (.*)$/);return m?'Read Rhythms in '+m[1]+' ('+m[2]+')':'Read Rhythms in 4/4 ('+r+')';}
   var html='';
@@ -345,7 +346,8 @@ footer a{margin:0 8px;text-decoration:none}
     html+='<details class="unit"'+(n===1?' open':'')+'><summary>Unit '+n+':&nbsp;<span class="n">'+u[0]+'</span>&nbsp;<small>('+u[1]+')</small><span class="chev" aria-hidden="true">&#9656;</span></summary>'+
       '<div class="lessons">'+body+'<p class="lockrow">Included in every plan · <a href="#plans" data-plan="school">See plans &uarr;</a></p></div></details>';
   });
-  var ca='';['rn','wn','fi','rr','ts','ks'].forEach(function(g,i){ca+='<div class="lesson"><h4>'+(i+1)+'.&nbsp; '+G[g][0]+'</h4><div class="row"><a class="gm" href="'+COURSE+'" data-lesson="challenge-'+(i+1)+'"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>Game: '+G[g][0]+'</b><span>Challenge Level</span></span></a></div></div>';});
+  // Challenge levels are not playable in staging; guests get that game's Unit 12 level instead.
+  var ca='';['rn','wn','fi','rr','ts','ks'].forEach(function(g,i){ca+='<div class="lesson"><h4>'+(i+1)+'.&nbsp; '+G[g][0]+'</h4><div class="row"><a class="gm" href="'+lessonUrl('12-'+(i+1))+'" data-play="12-'+(i+1)+'" data-lesson="challenge-'+(i+1)+'"><img loading="lazy" src="'+GAME+G[g][1]+'" alt=""><span><b>Game: '+G[g][0]+'</b><span>Challenge Level</span></span></a></div></div>';});
   html+='<details class="unit"><summary>Course Assessment:&nbsp;<span class="n">Challenge Levels</span><span class="chev" aria-hidden="true">&#9656;</span></summary><div class="lessons">'+ca+'<p class="lockrow">Included in every plan · <a href="#plans" data-plan="school">See plans &uarr;</a></p></div></details>';
   document.getElementById('units').innerHTML=html;
 
